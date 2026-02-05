@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anderson Lab Manali | Professional Laboratory Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #57a6c2;
+            --accent: #ff7e30;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+        }
+        
+        body {
+            color: var(--dark);
+            line-height: 1.6;
+            background-color: #f5f7fa;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .logo-text h1 {
+            font-size: 24px;
+            color: var(--primary);
+            line-height: 1.2;
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            color: var(--gray);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(26, 95, 122, 0.9), rgba(26, 95, 122, 0.8)), url('https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: #e56d20;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Main Content */
+        main {
+            min-height: 60vh;
+            padding: 60px 0;
+        }
+        
+        .page-title {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--secondary);
+        }
+        
+        .content-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 40px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .contact-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .contact-card p {
+            font-size: 18px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h3 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #adb5bd;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #495057;
+            color: #adb5bd;
+            font-size: 14px;
+        }
+        
+        /* Privacy & Terms Styles */
+        .policy-section, .terms-section {
+            margin-bottom: 30px;
+        }
+        
+        .policy-section h3, .terms-section h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+        
+        .policy-section p, .terms-section p {
+            margin-bottom: 15px;
+        }
+        
+        .policy-section ul, .terms-section ul {
+            padding-left: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .policy-section li, .terms-section li {
+            margin-bottom: 8px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 15px 0;
+            }
+            
+            .logo {
+                margin-bottom: 15px;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 20px;
+            }
+            
+            nav {
+                width: 100%;
+                display: none;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                width: 100%;
+            }
+            
+            nav li {
+                width: 100%;
+                text-align: center;
+                padding: 10px 0;
+                border-top: 1px solid #eee;
+            }
+            
+            .hero {
+                padding: 60px 0;
+            }
+            
+            .hero h2 {
+                font-size: 30px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .page-title {
+                font-size: 28px;
+            }
+            
+            .content-box {
+                padding: 25px;
+            }
+        }
+        
+        /* Home page specific styles */
+        .services, .about-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .service-card, .about-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover, .about-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .service-card i, .about-card i {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3, .about-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .home-contact {
+            background-color: var(--light);
+            padding: 60px 0;
+            margin-top: 60px;
+        }
+        
+        .home-contact .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .home-contact h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .home-contact p {
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-flask"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>Anderson Lab Manali</h1>
+                    <p>Precision Laboratory Services</p>
+                </div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <nav id="mainNav">
+                <ul>
+                    <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+                    <li><a href="#privacy" class="nav-link" data-page="privacy">Privacy Policy</a></li>
+                    <li><a href="#terms" class="nav-link" data-page="terms">Terms & Conditions</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="contentArea">
+        <!-- Home Page (Default) -->
+        <section id="home" class="page-content active">
+            <div class="hero">
+                <div class="container">
+                    <h2>Precision Laboratory Testing & Analysis</h2>
+                    <p>Anderson Lab Manali provides accurate, reliable, and timely laboratory services for healthcare, research, and industrial applications. Trust our expertise for your analytical needs.</p>
+                    <a href="#contact" class="btn nav-link" data-page="contact">Contact Us Today</a>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="content-box">
+                    <h2 class="page-title">Our Services</h2>
+                    <div class="services">
+                        <div class="service-card">
+                            <i class="fas fa-microscope"></i>
+                            <h3>Clinical Testing</h3>
+                            <p>Comprehensive clinical laboratory tests with rapid turnaround times and accurate results for healthcare providers.</p>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-vial"></i>
+                            <h3>Chemical Analysis</h3>
+                            <p>Advanced chemical analysis for industrial, pharmaceutical, and environmental applications using state-of-the-art equipment.</p>
+                        </div>
+                        <div class="service-card">
+                            <i class="fas fa-dna"></i>
+                            <h3>Molecular Diagnostics</h3>
+                            <p>Specialized molecular testing including PCR, sequencing, and genetic analysis for research and clinical purposes.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="content-box">
+                    <h2 class="page-title">About Anderson Lab Manali</h2>
+                    <div class="about-preview">
+                        <div class="about-card">
+                            <i class="fas fa-award"></i>
+                            <h3>Quality Assurance</h3>
+                            <p>We adhere to stringent quality control protocols and maintain accreditation standards to ensure reliable results.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-clock"></i>
+                            <h3>Timely Results</h3>
+                            <p>We understand the importance of timely results and maintain efficient workflows without compromising accuracy.</p>
+                        </div>
+                        <div class="about-card">
+                            <i class="fas fa-user-shield"></i>
+                            <h3>Confidentiality</h3>
+                            <p>Patient and client confidentiality is our top priority. All data is handled with the utmost security and privacy.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="home-contact">
+                    <div class="container">
+                        <h2>Need Laboratory Services?</h2>
+                        <p>Contact Anderson Lab Manali for reliable testing and analysis. Our team of experienced professionals is ready to assist with your laboratory needs.</p>
+                        <a href="#contact" class="btn nav-link" data-page="contact">Get In Touch</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Page -->
+        <section id="contact" class="page-content">
+            <div class="container">
+                <h1 class="page-title">Contact Us</h1>
+                <div class="content-box">
+                    <p>Get in touch with Anderson Lab Manali for inquiries about our laboratory services, pricing, or to schedule a consultation. We're here to assist you with all your testing and analysis needs.</p>
+                    
+                    <div class="contact-info">
+                        <div class="contact-card">
+                            <i class="fas fa-user"></i>
+                            <h3>Full Name</h3>
+                            <p>ASIF MM</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Address</h3>
+                            <p>Anderson.lab.manali@gmail.com</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <i class="fas fa-phone"></i>
+                            <h3>Phone Number</h3>
+                            <p>8015644884</p>
+                        </div>
+                        
+                        <div class="contact-card">
+                            <i class="fas fa-building"></i>
+                            <h3>Company Name</h3>
+                            <p>Anderson Lab Manali</p>
+                        </div>
+                    </div>
+                    
+                    <p style="margin-top: 30px; text-align: center; font-style: italic;">We typically respond to inquiries within 24 hours during business days.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Privacy Policy Page -->
+        <section id="privacy" class="page-content">
+            <div class="container">
+                <h1 class="page-title">Privacy Policy</h1>
+                <div class="content-box">
+                    <div class="policy-section">
+                        <h3>1. Information We Collect</h3>
+                        <p>Anderson Lab Manali collects information that you provide directly to us, such as when you contact us via email or phone. This may include:</p>
+                        <ul>
+                            <li>Your name and contact information</li>
+                            <li>Details about your inquiry or service request</li>
+                            <li>Any other information you choose to provide</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>2. How We Use Your Information</h3>
+                        <p>We use the information we collect to:</p>
+                        <ul>
+                            <li>Respond to your inquiries and provide requested services</li>
+                            <li>Communicate with you about our services</li>
+                            <li>Improve our services and customer experience</li>
+                            <li>Comply with legal obligations</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>3. Information Sharing</h3>
+                        <p>We do not sell, trade, or rent your personal information to third parties. We may share information only:</p>
+                        <ul>
+                            <li>With your consent</li>
+                            <li>To comply with legal obligations</li>
+                            <li>To protect the rights and safety of our company and others</li>
+                            <li>With service providers who assist in our operations (under confidentiality agreements)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>4. Data Security</h3>
+                        <p>We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>5. Your Rights</h3>
+                        <p>You have the right to:</p>
+                        <ul>
+                            <li>Access the personal information we hold about you</li>
+                            <li>Request correction of inaccurate information</li>
+                            <li>Request deletion of your information</li>
+                            <li>Object to or restrict processing of your information</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>6. Contact Us</h3>
+                        <p>If you have questions about this Privacy Policy, please contact us using the information provided on our Contact page.</p>
+                    </div>
+                    
+                    <div class="policy-section">
+                        <h3>7. Updates to This Policy</h3>
+                        <p>We may update this Privacy Policy from time to time. The updated version will be indicated by an updated "Last Updated" date at the bottom of this page.</p>
+                        <p><strong>Last Updated:</strong> June 2023</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Terms & Conditions Page -->
+        <section id="terms" class="page-content">
+            <div class="container">
+                <h1 class="page-title">Terms & Conditions</h1>
+                <div class="content-box">
+                    <div class="terms-section">
+                        <h3>1. Acceptance of Terms</h3>
+                        <p>By accessing and using Anderson Lab Manali's services, you accept and agree to be bound by these Terms and Conditions. If you do not agree, please do not use our services.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>2. Services Provided</h3>
+                        <p>Anderson Lab Manali provides laboratory testing and analysis services. All services are subject to availability and require appropriate sample submission according to our guidelines.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>3. Service Limitations</h3>
+                        <p>While we strive for accuracy, laboratory testing involves inherent limitations. Results are provided for informational purposes and should be interpreted by qualified professionals in conjunction with clinical findings.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>4. Sample Submission</h3>
+                        <p>Clients are responsible for proper sample collection, preservation, and transportation as per our guidelines. Improperly collected or transported samples may yield inaccurate results.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>5. Payment Terms</h3>
+                        <p>Payment terms will be specified in service agreements or invoices. Late payments may be subject to interest charges and may affect future service provision.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>6. Confidentiality</h3>
+                        <p>We maintain strict confidentiality of all test results and client information in accordance with applicable laws and our Privacy Policy.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>7. Limitation of Liability</h3>
+                        <p>Anderson Lab Manali's liability for any claim arising from our services is limited to the fee paid for that specific service. We are not liable for indirect, consequential, or incidental damages.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>8. Governing Law</h3>
+                        <p>These Terms are governed by and construed in accordance with the laws of India. Any disputes shall be subject to the exclusive jurisdiction of courts in Manali.</p>
+                    </div>
+                    
+                    <div class="terms-section">
+                        <h3>9. Changes to Terms</h3>
+                        <p>We reserve the right to modify these Terms at any time. Continued use of our services after changes constitutes acceptance of the modified Terms.</p>
+                        <p><strong>Effective Date:</strong> June 2023</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Anderson Lab Manali</h3>
+                    <p>Providing precise, reliable laboratory testing and analysis services for healthcare, research, and industry since 2010.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <a href="#home" class="nav-link footer-link" data-page="home">Home</a>
+                    <a href="#contact" class="nav-link footer-link" data-page="contact">Contact Us</a>
+                    <a href="#privacy" class="nav-link footer-link" data-page="privacy">Privacy Policy</a>
+                    <a href="#terms" class="nav-link footer-link" data-page="terms">Terms & Conditions</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contact Information</h3>
+                    <p><i class="fas fa-user"></i> ASIF MM</p>
+                    <p><i class="fas fa-envelope"></i> Anderson.lab.manali@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> 8015644884</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Anderson Lab Manali. All rights reserved.</p>
+                <p>This website and its content are protected by copyright law.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Page navigation
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageContents = document.querySelectorAll('.page-content');
+        
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Get the target page ID
+                const targetPage = link.getAttribute('data-page');
+                
+                // Update active nav link
+                navLinks.forEach(navLink => navLink.classList.remove('active'));
+                link.classList.add('active');
+                
+                // Show target page, hide others
+                pageContents.forEach(page => {
+                    if (page.id === targetPage) {
+                        page.classList.add('active');
+                    } else {
+                        page.classList.remove('active');
+                    }
+                });
+                
+                // Close mobile menu if open
+                if (mainNav.classList.contains('active')) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+                
+                // Scroll to top of page
+                window.scrollTo({top: 0, behavior: 'smooth'});
+            });
+        });
+        
+        // Handle initial page load with hash in URL
+        window.addEventListener('DOMContentLoaded', () => {
+            const hash = window.location.hash.substring(1);
+            const validPages = ['home', 'contact', 'privacy', 'terms'];
+            
+            if (validPages.includes(hash)) {
+                // Trigger click on corresponding nav link
+                const targetLink = document.querySelector(`.nav-link[data-page="${hash}"]`);
+                if (targetLink) {
+                    targetLink.click();
+                }
+            }
+        });
+        
+        // Update copyright year automatically
+        document.addEventListener('DOMContentLoaded', function() {
+            const copyrightYear = document.querySelector('.copyright p');
+            if (copyrightYear) {
+                const currentYear = new Date().getFullYear();
+                copyrightYear.innerHTML = copyrightYear.innerHTML.replace('2023', currentYear);
+            }
+        });
+    </script>
+</body>
+</html>
